@@ -78,6 +78,29 @@
     }, { passive: true });
   }
 
+  const status = document.querySelector(".pay-status");
+  document.querySelectorAll(".pay-btn").forEach((b) => {
+    b.addEventListener("click", async () => {
+      const v = b.dataset.copy;
+      let ok = false;
+      try { await navigator.clipboard.writeText(v); ok = true; } catch (_) {
+        const t = document.createElement("textarea");
+        t.value = v; t.style.position = "fixed"; t.style.opacity = "0";
+        document.body.appendChild(t); t.select();
+        try { ok = document.execCommand("copy"); } catch (_) {}
+        t.remove();
+      }
+      const act = b.querySelector(".pay-act");
+      if (ok) {
+        b.classList.add("done"); act.textContent = "Copiado";
+        status.textContent = b.querySelector(".pay-name").textContent + ": e-mail copiado.";
+        setTimeout(() => { b.classList.remove("done"); act.textContent = "Copiar"; }, 2000);
+      } else {
+        status.textContent = "Não foi possível copiar. Selecione o e-mail manualmente: " + v;
+      }
+    });
+  });
+
   const palette = ["#e23cff", "#ff7df7", "#3ee8b5", "#a167ff", "#ffffff"];
   if (!reduce) {
     addEventListener("pointerdown", (e) => {
