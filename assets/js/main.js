@@ -2,6 +2,91 @@
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const LANGS = [
+    ["pt-BR", "Português (Brasil)"], ["pt-PT", "Português (Portugal)"], ["en", "English"], ["en-x-anglish", "Anglish"],
+    ["es", "Español"], ["es-VE", "Español (Venezuela)"], ["fr", "Français"], ["de", "Deutsch"], ["it", "Italiano"],
+    ["nl", "Nederlands"], ["sv", "Svenska"], ["da", "Dansk"], ["nn", "Norsk nynorsk"], ["fi", "Suomi"], ["et", "Eesti"],
+    ["pl", "Polski"], ["cs", "Čeština"], ["ro", "Română"], ["hu", "Magyar"], ["tr", "Türkçe"],
+    ["ru", "Русский"], ["uk", "Українська"], ["be", "Беларуская"], ["bg", "Български"], ["sr", "Српски"], ["el", "Ελληνικά"],
+    ["he", "עברית"], ["ar", "العربية"], ["fa", "فارسی"], ["vi", "Tiếng Việt"],
+    ["zh-CN", "简体中文"], ["zh-TW", "繁體中文"], ["zh-HK", "繁體中文 (香港)"], ["ja", "日本語"], ["ko", "한국어"],
+    ["ms", "Bahasa Melayu"], ["ms-Arab", "بهاس ملايو (جاوي)"]
+  ];
+  const CODES = new Set(LANGS.map((l) => l[0]));
+  const RTL = new Set(["ar", "he", "fa", "ms-Arab"]);
+  const HTML_LANG = { "en-x-anglish": "en", "sr": "sr-Cyrl" };
+  const LINKS = {
+    ds: "https://modrinth.com/project/2YyNMled",
+    tb: "https://modrinth.com/user/Xo0jrwzO",
+    vt: "https://vanillatweaks.net/picker/resource-packs/",
+    song: "https://open.spotify.com/track/0NkkbKSzQ50mAoSUbQpgLw",
+    artist: "https://open.spotify.com/artist/73sIBHcqh3Z3NyqHKZ7FOL",
+    vini: "https://youtube.com/@viniccius13",
+    techno: "https://youtube.com/@technoblade",
+    jn: "https://github.com/JNNGL"
+  };
+  const norm = (tag) => {
+    const l = String(tag).toLowerCase();
+    if (l.startsWith("pt")) return /^pt-(pt|ao|mz)/.test(l) ? "pt-PT" : "pt-BR";
+    if (l.startsWith("es")) return l === "es-ve" ? "es-VE" : "es";
+    if (l.startsWith("zh")) return /^zh-(hk|mo)/.test(l) ? "zh-HK" : /^zh-(tw|hant)/.test(l) ? "zh-TW" : "zh-CN";
+    if (l === "nb" || l.startsWith("nb-") || l === "no" || l.startsWith("no-") || l.startsWith("nn")) return "nn";
+    if (l.startsWith("ms")) return l.includes("arab") ? "ms-Arab" : "ms";
+    if (l === "fil" || l === "tl") return "en";
+    const base = l.split("-")[0];
+    return CODES.has(base) ? base : null;
+  };
+  const detect = () => {
+    try { const s = localStorage.getItem("wt-lang"); if (s && CODES.has(s)) return s; } catch (_) {}
+    for (const tag of navigator.languages || [navigator.language || "en"]) {
+      const c = norm(tag);
+      if (c) return c;
+    }
+    return "en";
+  };
+  let dict = {};
+  let current = "pt-BR";
+  const cache = {};
+  const T = (k, fb) => (dict[k] != null ? dict[k] : fb);
+  const langSel = document.getElementById("lang");
+  LANGS.forEach(([c, n]) => {
+    const o = document.createElement("option");
+    o.value = c; o.textContent = n;
+    langSel.appendChild(o);
+  });
+  const onLang = [];
+  const apply = () => {
+    const root = document.documentElement;
+    root.lang = HTML_LANG[current] || current;
+    root.dir = RTL.has(current) ? "rtl" : "ltr";
+    if (dict.ti) document.title = dict.ti;
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta && dict.de) meta.setAttribute("content", dict.de);
+    document.querySelectorAll("[data-i18n]").forEach((el) => { const v = dict[el.dataset.i18n]; if (v != null) el.textContent = v; });
+    document.querySelectorAll("[data-i18n-alt]").forEach((el) => { const v = dict[el.dataset.i18nAlt]; if (v != null) el.setAttribute("alt", v); });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => { const v = dict[el.dataset.i18nAria]; if (v != null) el.setAttribute("aria-label", v); });
+    langSel.value = current;
+    onLang.forEach((f) => f());
+  };
+  const setLang = async (code, store) => {
+    let d = cache[code];
+    if (!d) {
+      try {
+        const r = await fetch("assets/lang/" + code + ".json?v=4");
+        if (!r.ok) throw new Error(r.status);
+        d = cache[code] = await r.json();
+      } catch (_) {
+        if (code !== "pt-BR") return setLang("pt-BR");
+        d = {};
+      }
+    }
+    dict = d; current = code;
+    if (store) { try { localStorage.setItem("wt-lang", code); } catch (_) {} }
+    apply();
+  };
+  langSel.addEventListener("change", () => setLang(langSel.value, true));
+  const langReady = setLang(detect());
+
   document.querySelectorAll(".cube").forEach((c) => {
     for (let i = 0; i < 6; i++) c.appendChild(document.createElement("i"));
   });
@@ -107,11 +192,11 @@
         t.remove();
       }
       if (ok) {
-        b.textContent = "Copiado";
-        status.textContent = "E-mail copiado.";
-        setTimeout(() => { b.textContent = "Copiar e-mail"; }, 2000);
+        b.textContent = T("cd", "Copiado");
+        status.textContent = T("cs", "E-mail copiado.");
+        setTimeout(() => { b.textContent = T("cp", "Copiar e-mail"); }, 2000);
       } else {
-        status.textContent = "Não foi possível copiar. Selecione o e-mail acima: " + v;
+        status.textContent = T("cf", "Não foi possível copiar. Selecione o e-mail acima:") + " " + v;
       }
     });
   });
@@ -241,37 +326,39 @@
     });
   }
 
-  const about = [
-    "Olá, meu nome é Uanderson, mas você provavelmente me conhece por Wanders, sou criador de conteúdo de Minecraft há anos e faço de tudo atualmente.",
-    "Eu comecei a criar conteúdo pra Minecraft roubando o [Dramatic Skys](https://modrinth.com/project/2YyNMled) do [thebaum64](https://modrinth.com/user/Xo0jrwzO) e do [Vanilla Tweaks](https://vanillatweaks.net/picker/resource-packs/) quando criança sem nem fazer ideia do que era licença, hoje construo minhas próprias coisas totalmente sozinho",
-    "Aqui algumas coisas sobre mim que talvez você queira saber:\n- Minha comida favorita é lasanha e mousse de maracujá\n- Minha bebida favorita é suco de tamarindo\n- Meu aniversário é dia 23 de dezembro (eu sei péssima data)\n- Meu país de origem é o Brasil e minha língua nativa é português mas busco aprender novas línguas\n- Minha música favorita é [Me And Your Mama](https://open.spotify.com/track/0NkkbKSzQ50mAoSUbQpgLw) de [Childish Gambino](https://open.spotify.com/artist/73sIBHcqh3Z3NyqHKZ7FOL)\n- Meu jogo favorito obviamente é Minecraft mas o segundo sem dúvidas é Brawl Stars\n- Meu YouTuber favorito é o [@viniccius13](https://youtube.com/@viniccius13)\n- Minha maior inspiração no Minecraft é o eterno [@Technoblade](https://youtube.com/@technoblade)\n- Quando eu nem sabia como fazer resource packs o [JNNGL](https://github.com/JNNGL) na minha visão era o cara mais foda das criações de vanilla shaders e até hoje espero ele postar alguma novidade",
-    "Bom, é isso, muito obrigado por ler!"
-  ].join("\n\n");
   const md = (text) => {
     const out = [];
-    const re = /\[([^\]]+)\]\(([^)]+)\)/g;
+    const re = /\[([^\]]+)\]\{(\w+)\}/g;
     let last = 0, m;
     while ((m = re.exec(text))) {
       if (m.index > last) out.push([text.slice(last, m.index), "c"]);
-      out.push([m[1], "a", m[2]]);
+      out.push([m[1], "a", LINKS[m[2]]]);
       last = re.lastIndex;
     }
     if (last < text.length) out.push([text.slice(last), "c"]);
     return out;
   };
-  const code = [
-    ["#version 150", "k"], ["\n\n"],
-    ["uniform ", "k"], ["sampler2D", "t"], [" colortex0;\n"],
-    ["in ", "k"], ["vec2", "t"], [" texcoord;\n"],
-    ["out ", "k"], ["vec4", "t"], [" fragColor;\n\n"],
-    ["const ", "k"], ["vec3", "t"], [" TINT = "], ["vec3", "t"], ["("], ["0.34", "n"], [", "], ["0.10", "n"], [", "], ["0.50", "n"], [");\n\n"],
-    ["/*\n", "c"], ...md(about), ["\n*/", "c"], ["\n\n"],
-    ["void ", "k"], ["main", "f"], ["() {\n    "],
-    ["vec3", "t"], [" col = "], ["texture", "f"], ["(colortex0, texcoord).rgb;\n    col = "],
-    ["mix", "f"], ["(col, TINT, "], ["0.15", "n"], [");\n    fragColor = "],
-    ["vec4", "t"], ["(col, "], ["1.00", "n"], [");\n}"]
-  ];
-  const total = code.reduce((n, [s]) => n + s.length, 0);
+  const buildCode = () => {
+    const about = dict.a1 ? [
+      dict.a1, dict.a2,
+      [dict.a3, ...["i1", "i2", "i3", "i4", "i5", "i6", "i7", "i8", "i9"].map((k) => "- " + dict[k])].join("\n"),
+      dict.a9
+    ].join("\n\n") : "";
+    return [
+      ["#version 150", "k"], ["\n\n"],
+      ["uniform ", "k"], ["sampler2D", "t"], [" colortex0;\n"],
+      ["in ", "k"], ["vec2", "t"], [" texcoord;\n"],
+      ["out ", "k"], ["vec4", "t"], [" fragColor;\n\n"],
+      ["const ", "k"], ["vec3", "t"], [" TINT = "], ["vec3", "t"], ["("], ["0.34", "n"], [", "], ["0.10", "n"], [", "], ["0.50", "n"], [");\n\n"],
+      ...(about ? [["/*\n", "c"], ...md(about), ["\n*/", "c"], ["\n\n"]] : []),
+      ["void ", "k"], ["main", "f"], ["() {\n    "],
+      ["vec3", "t"], [" col = "], ["texture", "f"], ["(colortex0, texcoord).rgb;\n    col = "],
+      ["mix", "f"], ["(col, TINT, "], ["0.15", "n"], [");\n    fragColor = "],
+      ["vec4", "t"], ["(col, "], ["1.00", "n"], [");\n}"]
+    ];
+  };
+  let code = buildCode();
+  let total = code.reduce((n, [s]) => n + s.length, 0);
   const out = document.getElementById("typed");
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const render = (n) => {
@@ -287,28 +374,38 @@
   };
   if (out) {
     const pre = out.parentElement;
+    let typed = 0, started = false, done = false;
     const reserve = () => {
       render(total);
       pre.style.minHeight = "";
       pre.style.minHeight = pre.offsetHeight + "px";
-      out.innerHTML = "";
+      render(typed);
     };
-    if (reduce || !("IntersectionObserver" in window)) {
-      render(total);
-    } else {
+    onLang.push(() => {
+      code = buildCode();
+      total = code.reduce((n, [s]) => n + s.length, 0);
+      if (done) { typed = total; pre.style.minHeight = ""; }
+      if (started || reduce) { if (started && !done) reserve(); render(Math.min(typed, total)); }
+    });
+    langReady.then(() => {
+      if (reduce || !("IntersectionObserver" in window)) {
+        started = done = true; typed = total; render(total);
+        return;
+      }
       const io = new IntersectionObserver((entries) => {
         if (!entries[0].isIntersecting) return;
         io.disconnect();
+        started = true;
         reserve();
-        let n = 0;
         const step = () => {
-          n += 5;
-          render(Math.min(n, total));
-          if (n < total) setTimeout(step, 22);
+          typed += 5;
+          if (typed >= total) { typed = total; done = true; }
+          render(typed);
+          if (!done) setTimeout(step, 22);
         };
         step();
       }, { threshold: 0.3 });
       io.observe(out);
-    }
+    });
   }
 })();
