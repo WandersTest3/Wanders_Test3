@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/minecraft.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/banner-960.webp" as="image" imagesrcset="assets/img/banner-960.webp 960w, assets/img/banner-1920.webp 1920w" imagesizes="(min-width: 760px) 720px, 100vw">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -42,17 +42,24 @@
 </div>
 
 <main class="wrap">
+  <div class="topbar">
+    <label class="lang">
+      <svg class="globe" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 0h4v1h2v1h1v2h1v4h-1v2h-1v1H8v1H4v-1H2v-1H1V8H0V4h1V2h1V1h2zM4 1v1H3v2h1v1H3v2h1v2h1V8h2v2h1V8h1V6H8V4h1V2H8V1H7v2H5V1z" fill-rule="evenodd"/></svg>
+      <select id="lang" aria-label="Language / Idioma"></select>
+    </label>
+  </div>
+
   <header class="hero">
     <div class="banner-stage">
       <div class="banner-card">
-        <img class="banner" src="assets/img/banner-960.webp" srcset="assets/img/banner-960.webp 960w, assets/img/banner-1920.webp 1920w" sizes="(min-width: 760px) 720px, 100vw" width="1920" height="1080" alt="Banner do Wanders_Test3: ilhas de Minecraft flutuando sob uma aurora roxa">
+        <img class="banner" src="assets/img/banner-960.webp" srcset="assets/img/banner-960.webp 960w, assets/img/banner-1920.webp 1920w" sizes="(min-width: 760px) 720px, 100vw" width="1920" height="1080" data-i18n-alt="ba" alt="Banner do Wanders_Test3: ilhas de Minecraft flutuando sob uma aurora roxa">
         <span class="glare"></span>
       </div>
     </div>
 
     <div class="avatar">
       <span class="ring"></span>
-      <img src="assets/img/avatar.webp" width="512" height="512" alt="Skin do Wanders_Test3 segurando um bloco de grama">
+      <img src="assets/img/avatar.webp" width="512" height="512" data-i18n-alt="aa" alt="Skin do Wanders_Test3 segurando um bloco de grama">
     </div>
 
     <h1 class="title" aria-label="Wanders_Test3">WANDERS_TEST3</h1>
@@ -60,27 +67,27 @@
     <ul class="langs" aria-label="Linguagens">
       <li>Java</li><li>GLSL</li><li>Rust</li>
     </ul>
-    <p class="bio">Crio mods, shaders e resource packs para Minecraft Java, além do Pojarush_Test3, um launcher de Minecraft para celular.</p>
+    <p class="bio" data-i18n="bi">Crio mods, shaders e resource packs para Minecraft Java, além do Pojarush_Test3, um launcher de Minecraft para celular.</p>
   </header>
 
   <nav class="switch" role="tablist" aria-label="Seções">
-    <button class="switch-btn" role="tab" id="tab-social" aria-controls="panel-social" aria-selected="true">Redes sociais</button>
-    <button class="switch-btn" role="tab" id="tab-downloads" aria-controls="panel-downloads" aria-selected="false" tabindex="-1">Downloads</button>
+    <button class="switch-btn" role="tab" id="tab-social" aria-controls="panel-social" aria-selected="true" data-i18n="ts">Redes sociais</button>
+    <button class="switch-btn" role="tab" id="tab-downloads" aria-controls="panel-downloads" aria-selected="false" tabindex="-1" data-i18n="td">Downloads</button>
     <span class="switch-thumb" aria-hidden="true"></span>
   </nav>
 
   <section class="panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social">
     <ul class="socials">
-      <li><a class="tile" style="--brand:#5865F2" href="https://discord.gg/CdHqyDxMrz" target="_blank" rel="noopener">
-        <svg class="ico"><use href="#i-discord"/></svg><span class="tile-name">Discord</span><span class="tile-handle">Comunidade</span></a></li>
+      <li><a class="tile" style="--brand:#F2F2F2" href="https://x.com/Wanders_test3" target="_blank" rel="noopener">
+        <svg class="ico"><use href="#i-x"/></svg><span class="tile-name">X</span><span class="tile-handle">@Wanders_test3</span></a></li>
       <li><a class="tile" style="--brand:#FF2E2E" href="https://youtube.com/@wanders_test3" target="_blank" rel="noopener">
         <svg class="ico"><use href="#i-youtube"/></svg><span class="tile-name">YouTube</span><span class="tile-handle">@wanders_test3</span></a></li>
       <li><a class="tile" style="--brand:#25F4EE" href="https://www.tiktok.com/@wanders_test3" target="_blank" rel="noopener">
         <svg class="ico"><use href="#i-tiktok"/></svg><span class="tile-name">TikTok</span><span class="tile-handle">@wanders_test3</span></a></li>
       <li><a class="tile" style="--brand:#A970FF" href="https://www.twitch.tv/wanders_test3" target="_blank" rel="noopener">
         <svg class="ico"><use href="#i-twitch"/></svg><span class="tile-name">Twitch</span><span class="tile-handle">wanders_test3</span></a></li>
-      <li><a class="tile" style="--brand:#F2F2F2" href="https://x.com/Wanders_test3" target="_blank" rel="noopener">
-        <svg class="ico"><use href="#i-x"/></svg><span class="tile-name">X</span><span class="tile-handle">@Wanders_test3</span></a></li>
+      <li><a class="tile" style="--brand:#5865F2" href="https://discord.gg/CdHqyDxMrz" target="_blank" rel="noopener">
+        <svg class="ico"><use href="#i-discord"/></svg><span class="tile-name">Discord</span><span class="tile-handle" data-i18n="cm">Comunidade</span></a></li>
     </ul>
   </section>
 
@@ -91,55 +98,55 @@
       </div>
       <div class="feature-body">
         <h2>Pojarush_Test3</h2>
-        <p>Launcher de Minecraft para celular, feito para rodar o Horizon, o Minecraft: Java Edition reescrito em Rust. Desenvolvido por uma pessoa só: eu.</p>
+        <p data-i18n="pd">Launcher de Minecraft para celular, feito para rodar o Horizon, o Minecraft: Java Edition reescrito em Rust. Desenvolvido por uma pessoa só: eu.</p>
         <a class="btn" href="https://github.com/WandersTest3/Pojarush_Test3" target="_blank" rel="noopener">
-          <svg class="ico"><use href="#i-github"/></svg>Baixar no GitHub</a>
+          <svg class="ico"><use href="#i-github"/></svg><span data-i18n="pb">Baixar no GitHub</span></a>
       </div>
     </article>
 
     <ul class="dl-list">
       <li><a class="dl" style="--brand:#1BD96A" href="https://modrinth.com/user/Wanders_Test3" target="_blank" rel="noopener">
         <svg class="ico"><use href="#i-modrinth"/></svg>
-        <span class="dl-text"><strong>Modrinth</strong><span>Mods, shaders e resource packs</span></span>
-        <span class="dl-go">Abrir</span></a></li>
+        <span class="dl-text"><strong>Modrinth</strong><span data-i18n="dm">Mods, shaders e resource packs</span></span>
+        <span class="dl-go" data-i18n="op">Abrir</span></a></li>
       <li><a class="dl" style="--brand:#F16436" href="https://www.curseforge.com/members/wanders_test/projects" target="_blank" rel="noopener">
         <svg class="ico"><use href="#i-curseforge"/></svg>
-        <span class="dl-text"><strong>CurseForge</strong><span>Todos os projetos publicados</span></span>
-        <span class="dl-go">Abrir</span></a></li>
+        <span class="dl-text"><strong>CurseForge</strong><span data-i18n="dc">Todos os projetos publicados</span></span>
+        <span class="dl-go" data-i18n="op">Abrir</span></a></li>
       <li><a class="dl" style="--brand:#F2F2F2" href="https://github.com/WandersTest3" target="_blank" rel="noopener">
         <svg class="ico"><use href="#i-github"/></svg>
-        <span class="dl-text"><strong>GitHub</strong><span>Código-fonte e releases</span></span>
-        <span class="dl-go">Abrir</span></a></li>
+        <span class="dl-text"><strong>GitHub</strong><span data-i18n="dg">Código-fonte e releases</span></span>
+        <span class="dl-go" data-i18n="op">Abrir</span></a></li>
     </ul>
   </section>
 
   <section class="donate">
     <button class="donate-open" type="button" aria-expanded="false" aria-controls="donate-box">
-      <svg class="heart" viewBox="0 0 9 8" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z"/></svg>Apoiar projeto</button>
+      <svg class="heart" viewBox="0 0 9 8" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z"/></svg><span data-i18n="db">Apoiar projeto</span></button>
     <div class="donate-box" id="donate-box" hidden>
-      <h2>Apoie o projeto</h2>
-      <p>Cada doação me ajuda a continuar criando mods, shaders e resource packs. Escolha como quer doar:</p>
-      <div class="methods" role="group" aria-label="Forma de doação">
+      <h2 data-i18n="dt">Apoie o projeto</h2>
+      <p data-i18n="di">Cada doação me ajuda a continuar criando mods, shaders e resource packs. Escolha como quer doar:</p>
+      <div class="methods" role="group" data-i18n-aria="ml" aria-label="Forma de doação">
         <button class="method" type="button" data-method="pix" aria-pressed="false">Pix</button>
         <button class="method" type="button" data-method="paypal" aria-pressed="false">PayPal</button>
       </div>
       <div class="pay-card" id="pay-pix" hidden>
-        <p class="pay-label">Chave Pix (e-mail)</p>
+        <p class="pay-label" data-i18n="xl">Chave Pix (e-mail)</p>
         <p class="pay-mail">uandersonmoney@gmail.com</p>
-        <p class="pay-how">No app do seu banco, escolha Pix, depois pagar com chave, e cole este e-mail.</p>
-        <button class="pay-copy" type="button" data-copy="uandersonmoney@gmail.com">Copiar e-mail</button>
+        <p class="pay-how" data-i18n="xh">No app do seu banco, escolha Pix, depois pagar com chave, e cole este e-mail.</p>
+        <button class="pay-copy" type="button" data-copy="uandersonmoney@gmail.com" data-i18n="cp">Copiar e-mail</button>
       </div>
       <div class="pay-card" id="pay-paypal" hidden>
-        <p class="pay-label">E-mail do PayPal</p>
+        <p class="pay-label" data-i18n="ll">E-mail do PayPal</p>
         <p class="pay-mail">leozingameplay2139@gmail.com</p>
-        <p class="pay-how">No PayPal, escolha enviar dinheiro e informe este e-mail como destinatário.</p>
-        <button class="pay-copy" type="button" data-copy="leozingameplay2139@gmail.com">Copiar e-mail</button>
+        <p class="pay-how" data-i18n="lh">No PayPal, escolha enviar dinheiro e informe este e-mail como destinatário.</p>
+        <button class="pay-copy" type="button" data-copy="leozingameplay2139@gmail.com" data-i18n="cp">Copiar e-mail</button>
       </div>
       <p class="pay-status" role="status" aria-live="polite"></p>
     </div>
   </section>
 
-  <div class="code" role="region" aria-label="Sobre mim, escrito como um shader">
+  <div class="code" role="region" data-i18n-aria="cl" aria-label="Sobre mim, escrito como um shader">
     <div class="code-bar"><i></i><i></i><i></i><span>final.fsh</span></div>
     <pre><code id="typed"></code><span class="caret"></span></pre>
   </div>
@@ -149,6 +156,6 @@
   </footer>
 </main>
 
-<script src="assets/js/main.js?v=3" defer></script>
+<script src="assets/js/main.js?v=4" defer></script>
 </body>
 </html>
