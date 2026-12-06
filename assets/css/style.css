@@ -342,3 +342,7 @@ html[dir="rtl"] .dl:hover,html[dir="rtl"] .dl:focus-visible{transform:translateX
 html[dir="rtl"] .code pre{unicode-bidi:plaintext;text-align:start}
 html[dir="rtl"] .code{direction:ltr}
 html[dir="rtl"] .code pre{direction:ltr}
+
+.method-free{grid-column:1/-1;display:block;text-align:center;text-decoration:none;color:var(--ink)}
+.method-free:hover,.method-free:focus-visible{border-color:var(--aurora);color:#fff}
+.free-hint{margin:10px 0 0;color:var(--mute);font-size:0.84rem}
