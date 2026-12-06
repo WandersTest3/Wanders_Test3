@@ -72,7 +72,7 @@
     let d = cache[code];
     if (!d) {
       try {
-        const r = await fetch("assets/lang/" + code + ".json?v=4");
+        const r = await fetch("assets/lang/" + code + ".json?v=5");
         if (!r.ok) throw new Error(r.status);
         d = cache[code] = await r.json();
       } catch (_) {
