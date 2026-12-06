@@ -79,7 +79,23 @@
   }
 
   const status = document.querySelector(".pay-status");
-  document.querySelectorAll(".pay-btn").forEach((b) => {
+  const openBtn = document.querySelector(".donate-open");
+  const box = document.getElementById("donate-box");
+  openBtn.addEventListener("click", () => {
+    const open = box.hidden;
+    box.hidden = !open;
+    openBtn.setAttribute("aria-expanded", open);
+  });
+  const methods = [...document.querySelectorAll(".method")];
+  methods.forEach((m) => m.addEventListener("click", () => {
+    methods.forEach((o) => {
+      const on = o === m;
+      o.setAttribute("aria-pressed", on);
+      document.getElementById("pay-" + o.dataset.method).hidden = !on;
+    });
+    status.textContent = "";
+  }));
+  document.querySelectorAll(".pay-copy").forEach((b) => {
     b.addEventListener("click", async () => {
       const v = b.dataset.copy;
       let ok = false;
@@ -90,13 +106,12 @@
         try { ok = document.execCommand("copy"); } catch (_) {}
         t.remove();
       }
-      const act = b.querySelector(".pay-act");
       if (ok) {
-        b.classList.add("done"); act.textContent = "Copiado";
-        status.textContent = b.querySelector(".pay-name").textContent + ": e-mail copiado.";
-        setTimeout(() => { b.classList.remove("done"); act.textContent = "Copiar"; }, 2000);
+        b.textContent = "Copiado";
+        status.textContent = "E-mail copiado.";
+        setTimeout(() => { b.textContent = "Copiar e-mail"; }, 2000);
       } else {
-        status.textContent = "Não foi possível copiar. Selecione o e-mail manualmente: " + v;
+        status.textContent = "Não foi possível copiar. Selecione o e-mail acima: " + v;
       }
     });
   });
@@ -226,14 +241,34 @@
     });
   }
 
+  const about = [
+    "Olá, meu nome é Uanderson, mas você provavelmente me conhece por Wanders, sou criador de conteúdo de Minecraft há anos e faço de tudo atualmente.",
+    "Eu comecei a criar conteúdo pra Minecraft roubando o [Dramatic Skys](https://modrinth.com/project/2YyNMled) do [thebaum64](https://modrinth.com/user/Xo0jrwzO) e do [Vanilla Tweaks](https://vanillatweaks.net/picker/resource-packs/) quando criança sem nem fazer ideia do que era licença, hoje construo minhas próprias coisas totalmente sozinho",
+    "Aqui algumas coisas sobre mim que talvez você queira saber:\n- Minha comida favorita é lasanha e mousse de maracujá\n- Minha bebida favorita é suco de tamarindo\n- Meu aniversário é dia 23 de dezembro (eu sei péssima data)\n- Meu país de origem é o Brasil e minha língua nativa é português mas busco aprender novas línguas\n- Minha música favorita é [Me And Your Mama](https://open.spotify.com/track/0NkkbKSzQ50mAoSUbQpgLw) de [Childish Gambino](https://open.spotify.com/artist/73sIBHcqh3Z3NyqHKZ7FOL)\n- Meu jogo favorito obviamente é Minecraft mas o segundo sem dúvidas é Brawl Stars\n- Meu YouTuber favorito é o [@viniccius13](https://youtube.com/@viniccius13)\n- Minha maior inspiração no Minecraft é o eterno [@Technoblade](https://youtube.com/@technoblade)\n- Quando eu nem sabia como fazer resource packs o [JNNGL](https://github.com/JNNGL) na minha visão era o cara mais foda das criações de vanilla shaders e até hoje espero ele postar alguma novidade",
+    "Bom, é isso, muito obrigado por ler!"
+  ].join("\n\n");
+  const md = (text) => {
+    const out = [];
+    const re = /\[([^\]]+)\]\(([^)]+)\)/g;
+    let last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) out.push([text.slice(last, m.index), "c"]);
+      out.push([m[1], "a", m[2]]);
+      last = re.lastIndex;
+    }
+    if (last < text.length) out.push([text.slice(last), "c"]);
+    return out;
+  };
   const code = [
-    ["#version 150", "k"], ["\n"],
+    ["#version 150", "k"], ["\n\n"],
     ["uniform ", "k"], ["sampler2D", "t"], [" colortex0;\n"],
     ["in ", "k"], ["vec2", "t"], [" texcoord;\n"],
-    ["out ", "k"], ["vec4", "t"], [" fragColor;\n"],
+    ["out ", "k"], ["vec4", "t"], [" fragColor;\n\n"],
+    ["const ", "k"], ["vec3", "t"], [" TINT = "], ["vec3", "t"], ["("], ["0.34", "n"], [", "], ["0.10", "n"], [", "], ["0.50", "n"], [");\n\n"],
+    ["/*\n", "c"], ...md(about), ["\n*/", "c"], ["\n\n"],
     ["void ", "k"], ["main", "f"], ["() {\n    "],
     ["vec3", "t"], [" col = "], ["texture", "f"], ["(colortex0, texcoord).rgb;\n    col = "],
-    ["mix", "f"], ["(col, "], ["vec3", "t"], ["("], ["0.34", "n"], [", "], ["0.10", "n"], [", "], ["0.50", "n"], ["), "], ["0.15", "n"], [");\n    fragColor = "],
+    ["mix", "f"], ["(col, TINT, "], ["0.15", "n"], [");\n    fragColor = "],
     ["vec4", "t"], ["(col, "], ["1.00", "n"], [");\n}"]
   ];
   const total = code.reduce((n, [s]) => n + s.length, 0);
@@ -241,26 +276,35 @@
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const render = (n) => {
     let html = "", left = n;
-    for (const [s, cls] of code) {
+    for (const [s, cls, href] of code) {
       if (left <= 0) break;
       const part = esc(s.slice(0, left));
       left -= s.length;
-      html += cls ? `<span class="tk-${cls}">${part}</span>` : part;
+      if (href) html += `<a class="tk-a" href="${href}" target="_blank" rel="noopener">${part}</a>`;
+      else html += cls ? `<span class="tk-${cls}">${part}</span>` : part;
     }
     out.innerHTML = html;
   };
   if (out) {
+    const pre = out.parentElement;
+    const reserve = () => {
+      render(total);
+      pre.style.minHeight = "";
+      pre.style.minHeight = pre.offsetHeight + "px";
+      out.innerHTML = "";
+    };
     if (reduce || !("IntersectionObserver" in window)) {
       render(total);
     } else {
       const io = new IntersectionObserver((entries) => {
         if (!entries[0].isIntersecting) return;
         io.disconnect();
+        reserve();
         let n = 0;
         const step = () => {
-          n += 2;
-          render(n);
-          if (n < total) setTimeout(step, 18 + Math.random() * 30);
+          n += 5;
+          render(Math.min(n, total));
+          if (n < total) setTimeout(step, 22);
         };
         step();
       }, { threshold: 0.3 });
