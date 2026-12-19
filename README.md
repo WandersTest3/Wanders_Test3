@@ -1,10 +1,10 @@
 # Wanders_Test3
 
-Site pessoal com redes sociais e downloads dos meus projetos de Minecraft: mods, shaders e resource packs.
+Personal website with social links and downloads of my Minecraft projects: mods, shaders and resource packs.
 
 Site: https://wanderstest3.github.io/Wanders_Test3/
 
-## Estrutura
+## Structure
 
 ```
 index.html
@@ -15,4 +15,4 @@ assets/
 └── img/
 ```
 
-Site estático, sem dependências externas. Para publicar, ative o GitHub Pages em Settings > Pages, com a branch `main` e a pasta `/ (root)`.
+Static site, no external dependencies. To publish, enable GitHub Pages in Settings > Pages, with the `main` branch and the `/ (root)` folder.
