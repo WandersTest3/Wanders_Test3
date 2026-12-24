@@ -186,11 +186,21 @@ button{font:inherit;color:inherit}
 .tile:hover,.tile:focus-visible{transform:translateY(-3px);border-color:var(--brand);box-shadow:0 10px 30px -10px var(--brand)}
 .tile:hover::after,.tile:focus-visible::after{opacity:1}
 .tile:hover .ico,.tile:focus-visible .ico{fill:var(--brand);transform:scale(1.12) rotate(-6deg)}
+.tile-tiktok .ico{overflow:visible}
+.tt-c,.tt-r{visibility:hidden}
+.tile-tiktok:is(:hover,:focus-visible,:active){background:#fff;border-color:#fff;box-shadow:-8px 10px 30px -12px #25F4EE,8px 10px 30px -12px #FE2C55}
+.tile-tiktok:is(:hover,:focus-visible,:active)::after{opacity:0}
+.tile-tiktok:is(:hover,:focus-visible,:active) .ico{fill:#000;transform:scale(1.12)}
+.tile-tiktok:is(:hover,:focus-visible,:active) .tt-c{visibility:visible;fill:#25F4EE;transform:translate(-1.5px,-1.5px)}
+.tile-tiktok:is(:hover,:focus-visible,:active) .tt-r{visibility:visible;fill:#FE2C55;transform:translate(1.5px,1.5px)}
+.tile-tiktok:is(:hover,:focus-visible,:active) .tile-name{color:#000}
+.tile-tiktok:is(:hover,:focus-visible,:active) .tile-handle{color:#4a4a4a}
 .tile:active{transform:translateY(0) scale(.98)}
 
+.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .feature{
-  position:relative;display:grid;grid-template-columns:1fr;gap:10px;justify-items:center;text-align:center;
-  padding:20px;border-radius:20px;overflow:hidden;
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:10px;justify-items:center;text-align:center;
+  padding:18px clamp(8px,3vw,20px);border-radius:20px;overflow:hidden;
   background:
     linear-gradient(rgba(18,6,31,.6),rgba(18,6,31,.6)) padding-box,
     linear-gradient(120deg,var(--neon),var(--aurora),var(--core)) border-box;
@@ -204,8 +214,14 @@ button{font:inherit;color:inherit}
 .feature-art{display:grid;place-items:center;height:96px;perspective:600px}
 .pj-icon{width:96px;height:96px;border-radius:22px;image-rendering:pixelated;box-shadow:0 0 0 3px rgba(255,255,255,.12),0 0 30px rgba(62,232,181,.45);animation:bob 4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
-.feature h2{margin:0 0 6px;font-family:var(--pixel);font-size:clamp(1.04rem,5.12vw,1.44rem);font-weight:400;color:#fff;white-space:nowrap}
-.feature p{margin:0 auto 16px;max-width:32em;color:var(--mute);font-size:0.84rem}
+.feature h2{margin:0 0 6px;font-family:var(--pixel);font-size:clamp(.72rem,3.8vw,1.44rem);font-weight:400;color:#fff;white-space:nowrap}
+.feature-body{display:flex;flex-direction:column;align-items:center;width:100%}
+.feature .btn{margin-top:auto;max-width:100%;padding:13px clamp(10px,3vw,20px);white-space:normal;line-height:1.2}
+.feature .btn .ico{flex:none}
+.feature .btn span{min-width:0;overflow-wrap:anywhere}
+.pj-mods{position:relative}
+.pj-badge{position:absolute;right:-10px;bottom:-8px;width:38px;height:38px;padding:7px;border-radius:10px;background:var(--core);fill:#fff;box-shadow:0 0 0 3px #1f0b34}
+.feature p{overflow-wrap:anywhere;margin:0 auto 16px;max-width:32em;color:var(--mute);font-size:0.84rem}
 .btn{
   display:inline-flex;align-items:center;gap:10px;white-space:nowrap;
   padding:13px 20px;border-radius:12px;
@@ -306,8 +322,7 @@ button{font:inherit;color:inherit}
   .socials{grid-template-columns:repeat(5,1fr)}
   .socials li:last-child:nth-child(odd){grid-column:auto}
   .tile-handle{max-width:100%}
-  .feature{grid-template-columns:150px 1fr;gap:22px;padding:26px;justify-items:start;text-align:left}
-  .feature p{margin-left:0}
+  .feature{gap:16px;padding:26px}
   .feature-art{height:140px}
   .pj-icon{width:120px;height:120px;border-radius:26px}
 }
